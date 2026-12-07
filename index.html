@@ -1,0 +1,1558 @@
+<!DOCTYPE html>
+<html lang="uk" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>POLIMERGLINKA — Товари для хобі та творчості</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              DEFAULT: '#00A88F',
+              dark: '#008F7A',
+              light: '#E6F7F4',
+              soft: '#F0FBF9',
+            },
+            surface: '#F8FAFC',
+            ink: '#1E293B',
+            muted: '#64748B',
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif'],
+          },
+          boxShadow: {
+            card: '0 2px 12px -2px rgba(15, 23, 42, 0.05), 0 1px 3px rgba(15, 23, 42, 0.03)',
+            'card-hover': '0 14px 30px -8px rgba(0, 168, 143, 0.14), 0 4px 12px -2px rgba(15, 23, 42, 0.06)',
+            dropdown: '0 20px 40px -12px rgba(15, 23, 42, 0.14)',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      color: #1E293B;
+      background-color: #FFFFFF;
+    }
+    h1, h2, h3, .font-display {
+      font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+    }
+    .line-clamp-2 {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F8FAFC;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94A3B8;
+    }
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .animate-toast {
+      animation: fadeSlideUp 0.22s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-brand/20 selection:text-brand-dark">
+
+  <!-- А. ВЕРХНЯ ПАНЕЛЬ (TOP BAR) -->
+  <div class="bg-slate-900 text-slate-200 text-xs border-b border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-9 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-4 sm:gap-6 overflow-x-auto whitespace-nowrap">
+        <a href="tel:+380991300268" class="inline-flex items-center gap-1.5 font-medium text-white hover:text-brand transition-colors">
+          <i data-lucide="phone" class="w-3.5 h-3.5 text-brand"></i>
+          <span>(099) 13-00-268</span>
+        </a>
+        <span class="hidden md:inline-flex items-center gap-1.5 text-slate-400">
+          <i data-lucide="clock" class="w-3.5 h-3.5 text-slate-400"></i>
+          <span>Пн–Пт: 09:00–18:00, Сб: 10:00–15:00</span>
+        </span>
+        <span class="hidden sm:inline-flex items-center gap-1.5 text-emerald-300 font-medium">
+          <i data-lucide="truck" class="w-3.5 h-3.5"></i>
+          <span>Безкоштовна доставка від 1 500 ₴</span>
+        </span>
+      </div>
+      <div class="flex items-center gap-3 shrink-0">
+        <a href="#benefits" class="hidden lg:inline text-slate-400 hover:text-white transition-colors">Оплата і доставка</a>
+        <div class="inline-flex items-center bg-slate-800 rounded-md p-0.5 border border-slate-700">
+          <button type="button" class="px-2 py-0.5 rounded bg-brand text-white font-semibold tracking-wide text-[11px]">UA</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- А. ОСНОВНА ШАПКА (STICKY HEADER) -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="h-18 py-3 flex items-center justify-between gap-3 lg:gap-6">
+        <!-- Логотип -->
+        <a href="#" onclick="resetAllFilters(); return false;" class="flex items-center gap-2.5 shrink-0 group">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-brand to-emerald-600 flex items-center justify-center text-white shadow-sm group-hover:scale-105 transition-transform">
+            <svg viewBox="0 0 32 32" class="w-6 h-6" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M16 6C11.5 6 8 9.2 8 13.5C8 16.5 10.5 18.8 13.5 19.5C11.2 20.5 9.5 22.8 9.5 25.5C9.5 26.3 10.2 27 11 27H21C21.8 27 22.5 26.3 22.5 25.5C22.5 22.8 20.8 20.5 18.5 19.5C21.5 18.8 24 16.5 24 13.5C24 9.2 20.5 6 16 6Z" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="13" cy="13" r="1.5" fill="white"/>
+              <circle cx="19" cy="13" r="1.5" fill="white"/>
+            </svg>
+          </div>
+          <div class="leading-tight">
+            <div class="font-display font-extrabold text-lg sm:text-xl tracking-tight text-ink">
+              POLIMER<span class="text-brand">GLINKA</span>
+            </div>
+            <div class="text-[11px] font-medium text-muted tracking-wide uppercase">товари для хобі</div>
+          </div>
+        </a>
+
+        <!-- Кнопка Каталог товарів + Мега-меню -->
+        <div class="relative" id="catalogMenuWrapper">
+          <button
+            id="catalogToggleBtn"
+            type="button"
+            onclick="toggleMegaMenu()"
+            class="inline-flex items-center gap-2 bg-brand hover:bg-brand-dark text-white font-semibold text-sm px-4 py-2.5 rounded-xl transition-all shadow-sm active:scale-[0.98]"
+          >
+            <i data-lucide="layout-grid" class="w-4 h-4"></i>
+            <span class="hidden sm:inline">Каталог товарів</span>
+            <span class="sm:hidden">Каталог</span>
+            <i data-lucide="chevron-down" id="catalogChevron" class="w-4 h-4 transition-transform duration-200"></i>
+          </button>
+
+          <!-- Випадаюче мега-меню -->
+          <div
+            id="megaMenu"
+            class="hidden absolute left-0 top-full mt-3 w-[320px] sm:w-[640px] lg:w-[760px] bg-white rounded-2xl border border-slate-200 shadow-dropdown p-5 z-50"
+          >
+            <div class="flex items-center justify-between pb-3 mb-4 border-b border-slate-100">
+              <span class="text-xs font-semibold uppercase tracking-wider text-muted">Розділи магазину (2 700+ позицій)</span>
+              <button type="button" onclick="selectCategory('all'); toggleMegaMenu(false);" class="text-xs font-semibold text-brand hover:underline">
+                Показати всі товари →
+              </button>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+              <button type="button" onclick="selectCategory('clay'); toggleMegaMenu(false);" class="flex items-start gap-3 p-3 rounded-xl hover:bg-brand-soft text-left transition-colors group">
+                <div class="w-9 h-9 rounded-lg bg-brand-light text-brand flex items-center justify-center shrink-0 group-hover:bg-brand group-hover:text-white transition-colors">
+                  <i data-lucide="layers" class="w-4 h-4"></i>
+                </div>
+                <div>
+                  <div class="font-semibold text-sm text-ink">Полімерна глина</div>
+                  <div class="text-xs text-muted mt-0.5">Fimo Soft, Effect, Cernit, Sculpey</div>
+                </div>
+              </button>
+              <button type="button" onclick="selectCategory('stencils'); toggleMegaMenu(false);" class="flex items-start gap-3 p-3 rounded-xl hover:bg-brand-soft text-left transition-colors group">
+                <div class="w-9 h-9 rounded-lg bg-brand-light text-brand flex items-center justify-center shrink-0 group-hover:bg-brand group-hover:text-white transition-colors">
+                  <i data-lucide="sparkles" class="w-4 h-4"></i>
+                </div>
+                <div>
+                  <div class="font-semibold text-sm text-ink">Трафарети та текстури</div>
+                  <div class="text-xs text-muted mt-0.5">Rosa Talent, килимки, штампи</div>
+                </div>
+              </button>
+              <button type="button" onclick="selectCategory('molds'); toggleMegaMenu(false);" class="flex items-start gap-3 p-3 rounded-xl hover:bg-brand-soft text-left transition-colors group">
+                <div class="w-9 h-9 rounded-lg bg-brand-light text-brand flex items-center justify-center shrink-0 group-hover:bg-brand group-hover:text-white transition-colors">
+                  <i data-lucide="shapes" class="w-4 h-4"></i>
+                </div>
+                <div>
+                  <div class="font-semibold text-sm text-ink">Молди та каттери</div>
+                  <div class="text-xs text-muted mt-0.5">Силіконові форми, різаки</div>
+                </div>
+              </button>
+              <button type="button" onclick="selectCategory('fittings'); toggleMegaMenu(false);" class="flex items-start gap-3 p-3 rounded-xl hover:bg-brand-soft text-left transition-colors group">
+                <div class="w-9 h-9 rounded-lg bg-brand-light text-brand flex items-center justify-center shrink-0 group-hover:bg-brand group-hover:text-white transition-colors">
+                  <i data-lucide="gem" class="w-4 h-4"></i>
+                </div>
+                <div>
+                  <div class="font-semibold text-sm text-ink">Фурнітура</div>
+                  <div class="text-xs text-muted mt-0.5">Швензи, піни, кільця, основи</div>
+                </div>
+              </button>
+              <button type="button" onclick="selectCategory('tools'); toggleMegaMenu(false);" class="flex items-start gap-3 p-3 rounded-xl hover:bg-brand-soft text-left transition-colors group">
+                <div class="w-9 h-9 rounded-lg bg-brand-light text-brand flex items-center justify-center shrink-0 group-hover:bg-brand group-hover:text-white transition-colors">
+                  <i data-lucide="wrench" class="w-4 h-4"></i>
+                </div>
+                <div>
+                  <div class="font-semibold text-sm text-ink">Інструменти</div>
+                  <div class="text-xs text-muted mt-0.5">Стеки, леза, ролики, паста-машини</div>
+                </div>
+              </button>
+              <button type="button" onclick="selectCategory('resin'); toggleMegaMenu(false);" class="flex items-start gap-3 p-3 rounded-xl hover:bg-brand-soft text-left transition-colors group">
+                <div class="w-9 h-9 rounded-lg bg-brand-light text-brand flex items-center justify-center shrink-0 group-hover:bg-brand group-hover:text-white transition-colors">
+                  <i data-lucide="droplets" class="w-4 h-4"></i>
+                </div>
+                <div>
+                  <div class="font-semibold text-sm text-ink">Епоксидна смола</div>
+                  <div class="text-xs text-muted mt-0.5">Смола, поталь, пігменти, лаки</div>
+                </div>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Великий рядок «живого» пошуку по центру -->
+        <div class="hidden md:block flex-1 max-w-xl relative" id="searchWrapper">
+          <div class="relative">
+            <i data-lucide="search" class="w-4 h-4 text-muted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+            <input
+              id="searchInput"
+              type="text"
+              autocomplete="off"
+              placeholder="Пошук серед 2700+ товарів (наприклад: трафарет метелики, глина Fimo)..."
+              class="w-full bg-surface border border-slate-200 focus:border-brand focus:bg-white focus:ring-4 focus:ring-brand/10 rounded-xl pl-10 pr-10 py-2.5 text-sm text-ink placeholder:text-slate-400 outline-none transition-all"
+            />
+            <button
+              id="clearSearchBtn"
+              type="button"
+              onclick="clearSearch()"
+              class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-ink"
+              title="Очистити пошук"
+            >
+              <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+          </div>
+          <!-- Інтерактивний дропдаун результатів -->
+          <div
+            id="searchDropdown"
+            class="hidden absolute left-0 right-0 top-full mt-2 bg-white rounded-2xl border border-slate-200 shadow-dropdown overflow-hidden z-50"
+          ></div>
+        </div>
+
+        <!-- Іконки дій: Обране, Профіль, Кошик -->
+        <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+          <button
+            type="button"
+            onclick="toggleFavoritesFilter()"
+            id="favoritesHeaderBtn"
+            class="relative p-2.5 rounded-xl text-ink hover:bg-surface hover:text-brand transition-colors"
+            title="Обране"
+          >
+            <i data-lucide="heart" class="w-5 h-5"></i>
+            <span
+              id="favCountBadge"
+              class="hidden absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] px-1 rounded-full bg-rose-500 text-white text-[10px] font-bold flex items-center justify-center"
+            >0</span>
+          </button>
+
+          <button
+            type="button"
+            onclick="openProfileModal()"
+            class="p-2.5 rounded-xl text-ink hover:bg-surface hover:text-brand transition-colors"
+            title="Профіль майстра"
+          >
+            <i data-lucide="user" class="w-5 h-5"></i>
+          </button>
+
+          <button
+            type="button"
+            onclick="openCartDrawer()"
+            class="inline-flex items-center gap-2.5 bg-surface hover:bg-brand-soft border border-slate-200 hover:border-brand/40 rounded-xl px-3 py-2 transition-all group"
+            title="Відкрити кошик"
+          >
+            <div class="relative">
+              <i data-lucide="shopping-bag" class="w-5 h-5 text-ink group-hover:text-brand transition-colors"></i>
+              <span
+                id="cartCountBadge"
+                class="absolute -top-1.5 -right-2 min-w-[18px] h-[18px] px-1 rounded-full bg-brand text-white text-[10px] font-bold flex items-center justify-center"
+              >0</span>
+            </div>
+            <div class="hidden sm:block text-left leading-none">
+              <div class="text-[10px] text-muted font-medium">Кошик</div>
+              <div id="cartTotalHeader" class="text-xs font-bold text-ink mt-0.5">0 ₴</div>
+            </div>
+          </button>
+        </div>
+      </div>
+
+      <!-- Мобільний рядок пошуку -->
+      <div class="md:hidden pb-3 relative">
+        <div class="relative">
+          <i data-lucide="search" class="w-4 h-4 text-muted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+          <input
+            id="mobileSearchInput"
+            type="text"
+            autocomplete="off"
+            placeholder="Пошук серед 2700+ товарів..."
+            class="w-full bg-surface border border-slate-200 focus:border-brand focus:bg-white rounded-xl pl-10 pr-4 py-2 text-sm text-ink placeholder:text-slate-400 outline-none"
+          />
+        </div>
+        <div
+          id="mobileSearchDropdown"
+          class="hidden absolute left-0 right-0 top-full bg-white rounded-2xl border border-slate-200 shadow-dropdown overflow-hidden z-50"
+        ></div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Б. ПЕРШИЙ ЕКРАН (HERO SECTION) -->
+    <section class="relative overflow-hidden bg-gradient-to-b from-brand-soft/70 via-white to-white pt-8 pb-12 lg:pt-12 lg:pb-16">
+      <!-- Декоративний м'який фон -->
+      <div class="absolute -top-24 -right-24 w-96 h-96 bg-brand/10 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="absolute top-1/2 -left-24 w-72 h-72 bg-emerald-200/20 rounded-full blur-3xl pointer-events-none"></div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+          <!-- Ліва частина -->
+          <div class="lg:col-span-6 space-y-6">
+            <div class="inline-flex items-center gap-2 bg-white border border-brand/25 rounded-full px-3.5 py-1.5 shadow-sm">
+              <span class="w-2 h-2 rounded-full bg-brand animate-pulse"></span>
+              <span class="text-xs font-semibold text-brand-dark">Офіційні матеріали · 2 700+ товарів у наявності</span>
+            </div>
+
+            <h1 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-[44px] leading-[1.15] tracking-tight text-ink">
+              Все для створення унікальних прикрас та декору з <span class="text-brand">полімерної глини</span>
+            </h1>
+
+            <p class="text-base sm:text-lg text-muted leading-relaxed max-w-xl">
+              Оригінальна пластика Fimo, Cernit та Sculpey, багаторазові трафарети Rosa Talent, силіконові молди, каттери та фурнітура. Відправляємо замовлення день у день по всій Україні.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-3.5 pt-1">
+              <a
+                href="#showcase"
+                onclick="selectCategory('all');"
+                class="inline-flex items-center gap-2 bg-brand hover:bg-brand-dark text-white font-semibold px-6 py-3.5 rounded-xl shadow-sm hover:shadow-md transition-all active:scale-[0.98]"
+              >
+                <span>Перейти до каталогу</span>
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+              </a>
+              <a
+                href="#showcase"
+                onclick="switchTab('new');"
+                class="inline-flex items-center gap-2 bg-white hover:bg-surface text-ink font-semibold px-6 py-3.5 rounded-xl border border-slate-200 hover:border-brand/40 transition-all"
+              >
+                <i data-lucide="sparkles" class="w-4 h-4 text-brand"></i>
+                <span>Новинки тижня</span>
+              </a>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-6 pt-2 text-xs font-medium text-muted">
+              <div class="flex items-center gap-1.5">
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-brand"></i>
+                <span>Тільки оригінал</span>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-brand"></i>
+                <span>Накладений платіж</span>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-brand"></i>
+                <span>Знижки майстрам</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Права частина: Стильна крафтова композиція з трафаретами та глиною -->
+          <div class="lg:col-span-6">
+            <div class="relative bg-white rounded-3xl border border-slate-200/80 p-5 sm:p-7 shadow-card-hover overflow-hidden">
+              <div class="absolute inset-0 bg-gradient-to-br from-brand-soft/60 via-transparent to-emerald-50/50 pointer-events-none"></div>
+
+              <!-- Композиція карток та SVG-трафарету -->
+              <div class="relative grid grid-cols-12 gap-4 items-center">
+                <!-- Головний арт-трафарет Rosa Talent "Метелики" -->
+                <div class="col-span-7 bg-surface rounded-2xl border border-slate-200/80 p-4 relative group">
+                  <div class="flex items-center justify-between mb-2">
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-brand bg-brand-light px-2.5 py-0.5 rounded-full">Трафарет А5</span>
+                    <span class="text-[11px] font-medium text-muted">Rosa Talent</span>
+                  </div>
+                  <!-- Акуратний SVG-трафарет з метеликами та орнаментами -->
+                  <svg viewBox="0 0 240 210" class="w-full h-auto drop-shadow-sm" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="8" y="8" width="224" height="194" rx="14" fill="#FFFFFF" stroke="#00A88F" stroke-width="1.5" stroke-dasharray="5 4"/>
+                    <!-- Великий метелик -->
+                    <g transform="translate(46, 36)">
+                      <path d="M54 45C36 12 4 10 8 38C11 58 34 62 50 56C32 66 20 88 38 96C50 101 56 80 56 64" fill="#E6F7F4" stroke="#00A88F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                      <path d="M58 45C76 12 108 10 104 38C101 58 78 62 62 56C80 66 92 88 74 96C62 101 56 80 56 64" fill="#E6F7F4" stroke="#00A88F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                      <path d="M56 38V74" stroke="#1E293B" stroke-width="2.5" stroke-linecap="round"/>
+                      <path d="M56 38C52 28 45 24 41 24M56 38C60 28 67 24 71 24" stroke="#1E293B" stroke-width="1.8" stroke-linecap="round"/>
+                      <circle cx="30" cy="36" r="4" fill="#00A88F" fill-opacity="0.35"/>
+                      <circle cx="82" cy="36" r="4" fill="#00A88F" fill-opacity="0.35"/>
+                    </g>
+                    <!-- Малий метелик -->
+                    <g transform="translate(152, 24) scale(0.55)">
+                      <path d="M40 35C25 10 4 12 8 32C11 46 28 48 40 42C26 50 18 66 32 72C40 75 44 60 44 48" fill="#D1FAE5" stroke="#008F7A" stroke-width="2.5"/>
+                      <path d="M44 35C59 10 80 12 76 32C73 46 56 48 44 42C58 50 66 66 52 72C44 75 40 60 40 48" fill="#D1FAE5" stroke="#008F7A" stroke-width="2.5"/>
+                      <path d="M42 28V56" stroke="#1E293B" stroke-width="2.5" stroke-linecap="round"/>
+                    </g>
+                    <!-- Ботанічний орнамент знизу -->
+                    <path d="M32 166C68 148 104 182 142 162C168 148 192 160 208 154" stroke="#00A88F" stroke-width="2" stroke-linecap="round"/>
+                    <circle cx="64" cy="156" r="5" fill="#00A88F" fill-opacity="0.25" stroke="#00A88F" stroke-width="1.5"/>
+                    <circle cx="142" cy="162" r="6" fill="#00A88F" fill-opacity="0.25" stroke="#00A88F" stroke-width="1.5"/>
+                    <circle cx="188" cy="158" r="4" fill="#00A88F" fill-opacity="0.25" stroke="#00A88F" stroke-width="1.5"/>
+                  </svg>
+                  <div class="mt-2 flex items-center justify-between">
+                    <span class="text-xs font-semibold text-ink">Трафарет «Метелики»</span>
+                    <span class="text-sm font-bold text-brand">85 ₴</span>
+                  </div>
+                </div>
+
+                <!-- Права колонка всередині композиції: палітра глини + міні-картка -->
+                <div class="col-span-5 space-y-3.5">
+                  <div class="bg-white rounded-2xl border border-slate-200/90 p-3.5 shadow-sm">
+                    <div class="text-[11px] font-semibold text-muted mb-2">Палітра Fimo & Cernit</div>
+                    <div class="grid grid-cols-3 gap-2">
+                      <div class="h-9 rounded-lg bg-[#00A88F] shadow-inner" title="Бірюза"></div>
+                      <div class="h-9 rounded-lg bg-[#A7F3D0] shadow-inner" title="М'ята"></div>
+                      <div class="h-9 rounded-lg bg-[#FDE68A] shadow-inner" title="Ваніль"></div>
+                      <div class="h-9 rounded-lg bg-[#FDA4AF] shadow-inner" title="Пудра"></div>
+                      <div class="h-9 rounded-lg bg-[#CBD5E1] shadow-inner" title="Мармур"></div>
+                      <div class="h-9 rounded-lg bg-[#1E293B] shadow-inner" title="Графіт"></div>
+                    </div>
+                  </div>
+
+                  <div class="bg-brand text-white rounded-2xl p-4 shadow-sm">
+                    <div class="flex items-center gap-2 text-emerald-100 text-xs font-medium mb-1">
+                      <i data-lucide="zap" class="w-3.5 h-3.5"></i>
+                      <span>Швидка відправка</span>
+                    </div>
+                    <div class="font-display font-bold text-sm leading-snug">
+                      Замовлення до 16:00 їдуть до вас сьогодні
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- В. ПОПУЛЯРНІ КАТЕГОРІЇ (ШВИДКА НАВІГАЦІЯ) -->
+    <section class="py-10 border-y border-slate-100 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between mb-6">
+          <h2 class="font-display font-bold text-xl sm:text-2xl text-ink">Популярні категорії</h2>
+          <button type="button" onclick="selectCategory('all')" class="text-sm font-semibold text-brand hover:text-brand-dark transition-colors">
+            Усі розділи →
+          </button>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3.5">
+          <button type="button" onclick="selectCategory('clay')" data-cat-btn="clay" class="category-card group bg-surface hover:bg-white border border-slate-200/80 hover:border-brand rounded-2xl p-4 text-left transition-all hover:shadow-card-hover">
+            <div class="w-11 h-11 rounded-xl bg-white border border-slate-200/80 group-hover:bg-brand group-hover:border-brand flex items-center justify-center text-brand group-hover:text-white transition-colors mb-3">
+              <i data-lucide="layers" class="w-5 h-5"></i>
+            </div>
+            <div class="font-semibold text-sm text-ink group-hover:text-brand transition-colors">Полімерна глина</div>
+            <div class="text-xs text-muted mt-0.5">420+ кольорів</div>
+          </button>
+
+          <button type="button" onclick="selectCategory('stencils')" data-cat-btn="stencils" class="category-card group bg-surface hover:bg-white border border-slate-200/80 hover:border-brand rounded-2xl p-4 text-left transition-all hover:shadow-card-hover">
+            <div class="w-11 h-11 rounded-xl bg-white border border-slate-200/80 group-hover:bg-brand group-hover:border-brand flex items-center justify-center text-brand group-hover:text-white transition-colors mb-3">
+              <i data-lucide="sparkles" class="w-5 h-5"></i>
+            </div>
+            <div class="font-semibold text-sm text-ink group-hover:text-brand transition-colors">Трафарети Rosa Talent</div>
+            <div class="text-xs text-muted mt-0.5">310+ візерунків</div>
+          </button>
+
+          <button type="button" onclick="selectCategory('molds')" data-cat-btn="molds" class="category-card group bg-surface hover:bg-white border border-slate-200/80 hover:border-brand rounded-2xl p-4 text-left transition-all hover:shadow-card-hover">
+            <div class="w-11 h-11 rounded-xl bg-white border border-slate-200/80 group-hover:bg-brand group-hover:border-brand flex items-center justify-center text-brand group-hover:text-white transition-colors mb-3">
+              <i data-lucide="flower-2" class="w-5 h-5"></i>
+            </div>
+            <div class="font-semibold text-sm text-ink group-hover:text-brand transition-colors">Силіконові молди</div>
+            <div class="text-xs text-muted mt-0.5">190+ форм</div>
+          </button>
+
+          <button type="button" onclick="selectCategory('cutters')" data-cat-btn="cutters" class="category-card group bg-surface hover:bg-white border border-slate-200/80 hover:border-brand rounded-2xl p-4 text-left transition-all hover:shadow-card-hover">
+            <div class="w-11 h-11 rounded-xl bg-white border border-slate-200/80 group-hover:bg-brand group-hover:border-brand flex items-center justify-center text-brand group-hover:text-white transition-colors mb-3">
+              <i data-lucide="shapes" class="w-5 h-5"></i>
+            </div>
+            <div class="font-semibold text-sm text-ink group-hover:text-brand transition-colors">Каттери</div>
+            <div class="text-xs text-muted mt-0.5">160+ наборів</div>
+          </button>
+
+          <button type="button" onclick="selectCategory('pigments')" data-cat-btn="pigments" class="category-card group bg-surface hover:bg-white border border-slate-200/80 hover:border-brand rounded-2xl p-4 text-left transition-all hover:shadow-card-hover">
+            <div class="w-11 h-11 rounded-xl bg-white border border-slate-200/80 group-hover:bg-brand group-hover:border-brand flex items-center justify-center text-brand group-hover:text-white transition-colors mb-3">
+              <i data-lucide="palette" class="w-5 h-5"></i>
+            </div>
+            <div class="font-semibold text-sm text-ink group-hover:text-brand transition-colors">Поталь та пігменти</div>
+            <div class="text-xs text-muted mt-0.5">140+ відтінків</div>
+          </button>
+
+          <button type="button" onclick="selectCategory('varnish')" data-cat-btn="varnish" class="category-card group bg-surface hover:bg-white border border-slate-200/80 hover:border-brand rounded-2xl p-4 text-left transition-all hover:shadow-card-hover">
+            <div class="w-11 h-11 rounded-xl bg-white border border-slate-200/80 group-hover:bg-brand group-hover:border-brand flex items-center justify-center text-brand group-hover:text-white transition-colors mb-3">
+              <i data-lucide="droplets" class="w-5 h-5"></i>
+            </div>
+            <div class="font-semibold text-sm text-ink group-hover:text-brand transition-colors">Лаки та клей</div>
+            <div class="text-xs text-muted mt-0.5">95+ засобів</div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Г. ВІТРИНА ТОВАРІВ -->
+    <section id="showcase" class="py-12 lg:py-16 bg-surface/60">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Заголовок та таби -->
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
+          <div>
+            <h2 class="font-display font-bold text-2xl sm:text-3xl text-ink">Вітрина товарів</h2>
+            <p id="activeFilterLabel" class="text-sm text-muted mt-1">Популярні позиції для вашої творчості</p>
+          </div>
+
+          <!-- Таби перемикання -->
+          <div class="inline-flex items-center bg-white p-1 rounded-xl border border-slate-200 self-start md:self-auto">
+            <button
+              type="button"
+              onclick="switchTab('hits')"
+              data-tab-btn="hits"
+              class="tab-btn px-4 py-2 rounded-lg text-sm font-semibold transition-all bg-brand text-white shadow-sm"
+            >
+              Хіти продажів
+            </button>
+            <button
+              type="button"
+              onclick="switchTab('new')"
+              data-tab-btn="new"
+              class="tab-btn px-4 py-2 rounded-lg text-sm font-semibold transition-all text-muted hover:text-ink"
+            >
+              Новинки
+            </button>
+            <button
+              type="button"
+              onclick="switchTab('sale')"
+              data-tab-btn="sale"
+              class="tab-btn px-4 py-2 rounded-lg text-sm font-semibold transition-all text-muted hover:text-ink"
+            >
+              Знижки
+            </button>
+          </div>
+        </div>
+
+        <!-- Плашка активного фільтру (коли обрана категорія або обране) -->
+        <div id="filterChipBar" class="hidden mb-6 flex items-center gap-2">
+          <span class="text-xs font-medium text-muted">Активний фільтр:</span>
+          <button
+            type="button"
+            onclick="resetAllFilters()"
+            class="inline-flex items-center gap-1.5 bg-brand-light text-brand-dark text-xs font-semibold px-3 py-1.5 rounded-full hover:bg-brand hover:text-white transition-colors"
+          >
+            <span id="filterChipText"></span>
+            <i data-lucide="x" class="w-3.5 h-3.5"></i>
+          </button>
+        </div>
+
+        <!-- Сітка карток товарів -->
+        <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+      </div>
+    </section>
+
+    <!-- Д. БЛОК ПЕРЕВАГ (4 КАРТКИ ДОВІРИ) -->
+    <section id="benefits" class="py-12 lg:py-16 bg-white border-t border-slate-100">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-10">
+          <h2 class="font-display font-bold text-2xl sm:text-3xl text-ink">Чому майстри обирають POLIMERGLINKA</h2>
+          <p class="text-sm sm:text-base text-muted mt-2">Працюємо з 2014 року, щоб ви отримували якісні матеріали швидко та без зайвих турбот</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div class="bg-surface rounded-2xl border border-slate-200/80 p-6 hover:border-brand/40 transition-colors">
+            <div class="w-12 h-12 rounded-xl bg-brand-light text-brand flex items-center justify-center mb-4">
+              <i data-lucide="package-check" class="w-6 h-6"></i>
+            </div>
+            <h3 class="font-display font-bold text-base text-ink">2 700+ товарів на складі</h3>
+            <p class="text-sm text-muted mt-1.5 leading-relaxed">Увесь асортимент реально в наявності — без очікування під замовлення.</p>
+          </div>
+
+          <div class="bg-surface rounded-2xl border border-slate-200/80 p-6 hover:border-brand/40 transition-colors">
+            <div class="w-12 h-12 rounded-xl bg-brand-light text-brand flex items-center justify-center mb-4">
+              <i data-lucide="truck" class="w-6 h-6"></i>
+            </div>
+            <h3 class="font-display font-bold text-base text-ink">Відправка в день замовлення</h3>
+            <p class="text-sm text-muted mt-1.5 leading-relaxed">Дбайливо пакуємо та передаємо Новою Поштою й Укрпоштою щодня.</p>
+          </div>
+
+          <div class="bg-surface rounded-2xl border border-slate-200/80 p-6 hover:border-brand/40 transition-colors">
+            <div class="w-12 h-12 rounded-xl bg-brand-light text-brand flex items-center justify-center mb-4">
+              <i data-lucide="wallet" class="w-6 h-6"></i>
+            </div>
+            <h3 class="font-display font-bold text-base text-ink">Оплата при отриманні</h3>
+            <p class="text-sm text-muted mt-1.5 leading-relaxed">Зручна оплата на картку, за реквізитами ФОП або післяплата на пошті.</p>
+          </div>
+
+          <div class="bg-surface rounded-2xl border border-slate-200/80 p-6 hover:border-brand/40 transition-colors">
+            <div class="w-12 h-12 rounded-xl bg-brand-light text-brand flex items-center justify-center mb-4">
+              <i data-lucide="message-circle-heart" class="w-6 h-6"></i>
+            </div>
+            <h3 class="font-display font-bold text-base text-ink">Допомога у підборі матеріалів</h3>
+            <p class="text-sm text-muted mt-1.5 leading-relaxed">Підкажемо сумісність лаків, глин та трафаретів під ваш проєкт.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Д. ПІДВАЛ (FOOTER) -->
+  <footer class="bg-slate-900 text-slate-300 pt-12 pb-8 border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 pb-10 border-b border-slate-800">
+        <!-- Бренд -->
+        <div class="space-y-4">
+          <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-xl bg-brand flex items-center justify-center text-white font-bold">P</div>
+            <div>
+              <div class="font-display font-extrabold text-lg text-white">POLIMER<span class="text-brand">GLINKA</span></div>
+              <div class="text-[11px] text-slate-400 uppercase tracking-wider">товари для хобі</div>
+            </div>
+          </div>
+          <p class="text-sm text-slate-400 leading-relaxed">
+            Спеціалізований інтернет-магазин матеріалів для ліплення, декору, трафаретного розпису та створення прикрас.
+          </p>
+        </div>
+
+        <!-- Каталог -->
+        <div>
+          <h4 class="font-display font-bold text-white text-sm uppercase tracking-wider mb-4">Каталог</h4>
+          <ul class="space-y-2.5 text-sm">
+            <li><a href="#showcase" onclick="selectCategory('clay')" class="hover:text-brand transition-colors">Полімерна глина Fimo та Cernit</a></li>
+            <li><a href="#showcase" onclick="selectCategory('stencils')" class="hover:text-brand transition-colors">Трафарети Rosa Talent</a></li>
+            <li><a href="#showcase" onclick="selectCategory('molds')" class="hover:text-brand transition-colors">Силіконові молди</a></li>
+            <li><a href="#showcase" onclick="selectCategory('cutters')" class="hover:text-brand transition-colors">Каттери та інструменти</a></li>
+            <li><a href="#showcase" onclick="selectCategory('varnish')" class="hover:text-brand transition-colors">Лаки, клей, поталь</a></li>
+          </ul>
+        </div>
+
+        <!-- Покупцям -->
+        <div>
+          <h4 class="font-display font-bold text-white text-sm uppercase tracking-wider mb-4">Покупцям</h4>
+          <ul class="space-y-2.5 text-sm">
+            <li><a href="#benefits" class="hover:text-brand transition-colors">Доставка та оплата</a></li>
+            <li><a href="#benefits" class="hover:text-brand transition-colors">Обмін та повернення</a></li>
+            <li><a href="#showcase" onclick="switchTab('sale')" class="hover:text-brand transition-colors">Акції та знижки</a></li>
+            <li><a href="#showcase" onclick="switchTab('new')" class="hover:text-brand transition-colors">Нові надходження</a></li>
+          </ul>
+        </div>
+
+        <!-- Контакти -->
+        <div>
+          <h4 class="font-display font-bold text-white text-sm uppercase tracking-wider mb-4">Контакти</h4>
+          <ul class="space-y-3 text-sm">
+            <li class="flex items-center gap-2.5">
+              <i data-lucide="phone" class="w-4 h-4 text-brand shrink-0"></i>
+              <a href="tel:+380991300268" class="text-white font-semibold hover:text-brand transition-colors">(099) 13-00-268</a>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <i data-lucide="clock" class="w-4 h-4 text-brand shrink-0 mt-0.5"></i>
+              <span>Пн–Пт: 09:00–18:00<br/>Сб: 10:00–15:00 · Нд: вихідний</span>
+            </li>
+            <li class="flex items-center gap-2.5">
+              <i data-lucide="mail" class="w-4 h-4 text-brand shrink-0"></i>
+              <span>info@polimerglinka.com.ua</span>
+            </li>
+            <li class="flex items-center gap-2.5">
+              <i data-lucide="map-pin" class="w-4 h-4 text-brand shrink-0"></i>
+              <span>Доставка по всій Україні</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+        <div>© 2026 POLIMERGLINKA — Товари для хобі та творчості. Концепт редизайну.</div>
+        <div>Усі ціни вказані в гривнях (₴)</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- МОДАЛЬНЕ ВІКНО: ШВИДКИЙ ПЕРЕГЛЯД ТОВАРУ -->
+  <div id="quickViewModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm">
+    <div class="bg-white rounded-3xl max-w-2xl w-full overflow-hidden shadow-dropdown border border-slate-200 relative animate-toast">
+      <button type="button" onclick="closeQuickView()" class="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-surface hover:bg-slate-200 flex items-center justify-center text-ink transition-colors">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+      <div id="quickViewBody" class="grid grid-cols-1 md:grid-cols-2"></div>
+    </div>
+  </div>
+
+  <!-- МОДАЛЬНЕ ВІКНО: КУПИТИ В 1 КЛІК -->
+  <div id="oneClickModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-dropdown border border-slate-200 relative animate-toast">
+      <button type="button" onclick="closeOneClickModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-surface hover:bg-slate-200 flex items-center justify-center text-ink">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+      <div class="w-11 h-11 rounded-xl bg-brand-light text-brand flex items-center justify-center mb-4">
+        <i data-lucide="zap" class="w-5 h-5"></i>
+      </div>
+      <h3 class="font-display font-bold text-xl text-ink">Швидке замовлення в 1 клік</h3>
+      <p id="oneClickProductTitle" class="text-sm text-muted mt-1"></p>
+
+      <form onsubmit="submitOneClick(event)" class="mt-5 space-y-4">
+        <div>
+          <label class="block text-xs font-semibold text-ink mb-1.5">Ваше ім'я</label>
+          <input type="text" required placeholder="Наприклад: Олена" class="w-full bg-surface border border-slate-200 focus:border-brand focus:bg-white rounded-xl px-3.5 py-2.5 text-sm outline-none" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-ink mb-1.5">Номер телефону</label>
+          <input type="tel" required placeholder="+38 (099) 000-00-00" class="w-full bg-surface border border-slate-200 focus:border-brand focus:bg-white rounded-xl px-3.5 py-2.5 text-sm outline-none" />
+        </div>
+        <button type="submit" class="w-full bg-brand hover:bg-brand-dark text-white font-semibold py-3 rounded-xl transition-colors">
+          Підтвердити замовлення
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- МОДАЛЬНЕ ВІКНО: ПРОФІЛЬ (ДЕМО) -->
+  <div id="profileModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-dropdown border border-slate-200 relative animate-toast text-center">
+      <button type="button" onclick="closeProfileModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-surface hover:bg-slate-200 flex items-center justify-center text-ink">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+      <div class="w-14 h-14 rounded-2xl bg-brand-light text-brand flex items-center justify-center mx-auto mb-3">
+        <i data-lucide="user-check" class="w-7 h-7"></i>
+      </div>
+      <h3 class="font-display font-bold text-lg text-ink">Кабінет майстра</h3>
+      <p class="text-sm text-muted mt-1.5">Увійдіть або зареєструйтесь, щоб бачити історію замовлень та накопичувати персональну знижку до 10%.</p>
+      <button type="button" onclick="closeProfileModal(); showToast('Функція авторизації буде підключена на етапі інтеграції');" class="mt-5 w-full bg-brand hover:bg-brand-dark text-white font-semibold py-2.5 rounded-xl transition-colors">
+        Увійти за номером телефону
+      </button>
+    </div>
+  </div>
+
+  <!-- ВИЇЗНИЙ КОШИК (SLIDE-OVER DRAWER) -->
+  <div id="cartDrawerOverlay" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex justify-end">
+    <div class="bg-white w-full max-w-md h-full flex flex-col shadow-2xl">
+      <div class="p-5 border-b border-slate-200 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <i data-lucide="shopping-bag" class="w-5 h-5 text-brand"></i>
+          <h3 class="font-display font-bold text-lg text-ink">Ваш кошик</h3>
+        </div>
+        <button type="button" onclick="closeCartDrawer()" class="w-8 h-8 rounded-full bg-surface hover:bg-slate-200 flex items-center justify-center text-ink">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <!-- Прогрес-бар безкоштовної доставки -->
+      <div class="px-5 py-3 bg-brand-soft/80 border-b border-brand/15">
+        <div id="freeShippingText" class="text-xs font-medium text-ink mb-1.5"></div>
+        <div class="w-full h-1.5 bg-white rounded-full overflow-hidden border border-brand/20">
+          <div id="freeShippingBar" class="h-full bg-brand transition-all duration-300" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- Список товарів у кошику -->
+      <div id="cartItemsList" class="flex-1 overflow-y-auto p-5 space-y-3.5"></div>
+
+      <!-- Підсумок кошика -->
+      <div class="p-5 border-t border-slate-200 bg-surface">
+        <div class="flex items-center justify-between mb-4">
+          <span class="text-sm font-medium text-muted">Разом до сплати:</span>
+          <span id="cartDrawerTotal" class="font-display font-extrabold text-xl text-ink">0 ₴</span>
+        </div>
+        <button
+          type="button"
+          onclick="checkoutDemo()"
+          class="w-full bg-brand hover:bg-brand-dark text-white font-semibold py-3.5 rounded-xl shadow-sm transition-colors"
+        >
+          Оформити замовлення
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- КОНТЕЙНЕР ДЛЯ СПОВІЩЕНЬ (TOAST) -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <script>
+    // Каталог мокових товарів (100% українською)
+    const PRODUCTS = [
+      {
+        id: 1,
+        title: 'Трафарет багаторазовий «Метелики», А5',
+        brand: 'Rosa Talent',
+        sku: 'RT-20418',
+        category: 'stencils',
+        categoryName: 'Трафарети Rosa Talent',
+        tab: ['hits'],
+        price: 85,
+        oldPrice: null,
+        badge: { text: 'Хіт', style: 'bg-amber-500 text-white' },
+        inStock: true,
+        visual: 'butterfly',
+        description: 'Гнучкий багаторазовий трафарет з тонкого пластику формату А5. Ідеально підходить для роботи з полімерною глиною, текстурними пастами, фарбами та пудрами.'
+      },
+      {
+        id: 2,
+        title: 'Полімерна глина Fimo Soft 57г, Білий (0)',
+        brand: 'Fimo',
+        sku: 'FM-8020-0',
+        category: 'clay',
+        categoryName: 'Полімерна глина',
+        tab: ['hits'],
+        price: 115,
+        oldPrice: null,
+        badge: { text: 'Хіт', style: 'bg-amber-500 text-white' },
+        inStock: true,
+        visual: 'clay-white',
+        description: 'М’яка запікаєма полімерна глина німецького виробництва. Легко розминається, тримає дрібні деталі, запікається при 110°C протягом 30 хвилин.'
+      },
+      {
+        id: 3,
+        title: 'Полімерна глина Cernit Number One 56г, Бірюза',
+        brand: 'Cernit',
+        sku: 'CN-056-712',
+        category: 'clay',
+        categoryName: 'Полімерна глина',
+        tab: ['hits', 'sale'],
+        price: 105,
+        oldPrice: 124,
+        badge: { text: '-15%', style: 'bg-rose-500 text-white' },
+        inStock: true,
+        visual: 'clay-teal',
+        description: 'Бельгійська полімерна глина з ефектом легкої порцелянової напівпрозорості після запікання. Гнучка та міцна в готових прикрасах.'
+      },
+      {
+        id: 4,
+        title: 'Трафарет орнамент «Ботаніка та листя», А5',
+        brand: 'Rosa Talent',
+        sku: 'RT-20512',
+        category: 'stencils',
+        categoryName: 'Трафарети Rosa Talent',
+        tab: ['hits', 'new'],
+        price: 90,
+        oldPrice: null,
+        badge: { text: 'Новинка', style: 'bg-brand text-white' },
+        inStock: true,
+        visual: 'botanical',
+        description: 'Чіткий ботанічний візерунок для створення рельєфу на сережках, кулонах та декоративних шкатулках. Легко миється теплою водою.'
+      },
+      {
+        id: 5,
+        title: 'Силіконовий молд «Троянда та пелюстки», 6×6 см',
+        brand: 'CraftMold',
+        sku: 'CM-1042',
+        category: 'molds',
+        categoryName: 'Силіконові молди',
+        tab: ['hits'],
+        price: 145,
+        oldPrice: null,
+        badge: { text: 'В наявності', style: 'bg-emerald-600 text-white' },
+        inStock: true,
+        visual: 'mold',
+        description: 'Еластичний харчовий силікон преміум-якості. Забезпечує легке виймання глини або епоксидної смоли без деформації країв.'
+      },
+      {
+        id: 6,
+        title: 'Набір металевих каттерів «Геометрія», 12 шт',
+        brand: 'Sculpey',
+        sku: 'SC-3309',
+        category: 'cutters',
+        categoryName: 'Каттери',
+        tab: ['hits', 'new'],
+        price: 260,
+        oldPrice: null,
+        badge: { text: 'Хіт', style: 'bg-amber-500 text-white' },
+        inStock: true,
+        visual: 'cutters',
+        description: 'Нержавіюча сталь із гострим ріжучим краєм для ідеально рівного зрізу полімерної глини. У комплекті арки, овали, кола та шестикутники.'
+      },
+      {
+        id: 7,
+        title: 'Поталь листова «Золото», 25 аркушів 14×14 см',
+        brand: 'Rosa Talent',
+        sku: 'RT-9014',
+        category: 'pigments',
+        categoryName: 'Поталь та пігменти',
+        tab: ['hits', 'sale'],
+        price: 135,
+        oldPrice: 159,
+        badge: { text: '-15%', style: 'bg-rose-500 text-white' },
+        inStock: true,
+        visual: 'gold',
+        description: 'Тонкі листи імітації сусального золота для золочення декору, прикрас з полімерної глини та заливок епоксидною смолою.'
+      },
+      {
+        id: 8,
+        title: 'Лак глянцевий для полімерної глини Fimo, 35 мл',
+        brand: 'Fimo',
+        sku: 'FM-8704',
+        category: 'varnish',
+        categoryName: 'Лаки та клей',
+        tab: ['hits'],
+        price: 295,
+        oldPrice: null,
+        badge: { text: 'В наявності', style: 'bg-emerald-600 text-white' },
+        inStock: true,
+        visual: 'varnish',
+        description: 'Захисний лак на водній основі, який створює стійке дзеркальне покриття та захищає прикраси від подряпин і вигорання.'
+      },
+      {
+        id: 9,
+        title: 'Трафарет «Мереживо Вінтаж», 15×20 см',
+        brand: 'Rosa Talent',
+        sku: 'RT-20881',
+        category: 'stencils',
+        categoryName: 'Трафарети Rosa Talent',
+        tab: ['new'],
+        price: 98,
+        oldPrice: null,
+        badge: { text: 'Новинка', style: 'bg-brand text-white' },
+        inStock: true,
+        visual: 'lace',
+        description: 'Делікатний мереживний орнамент для перенесення текстури на сиру пластику або декорування дерев’яних заготовок.'
+      },
+      {
+        id: 10,
+        title: 'Полімерна глина Fimo Effect 57г, Перламутр М’ята',
+        brand: 'Fimo',
+        sku: 'FM-8010-505',
+        category: 'clay',
+        categoryName: 'Полімерна глина',
+        tab: ['new', 'sale'],
+        price: 110,
+        oldPrice: 129,
+        badge: { text: '-15%', style: 'bg-rose-500 text-white' },
+        inStock: true,
+        visual: 'clay-mint',
+        description: 'Спеціальна серія з вкрапленням дрібного слюдяного перламутру, що надає виробам ніжного шовковистого блиску.'
+      },
+      {
+        id: 11,
+        title: 'Клей для поталі на водній основі, 50 мл',
+        brand: 'Rosa Talent',
+        sku: 'RT-9102',
+        category: 'varnish',
+        categoryName: 'Лаки та клей',
+        tab: ['new', 'sale'],
+        price: 89,
+        oldPrice: 105,
+        badge: { text: '-15%', style: 'bg-rose-500 text-white' },
+        inStock: true,
+        visual: 'glue',
+        description: 'Прозорий мордан для надійної фіксації листової та пластівцевої поталі на глині, склі, дереві та пластику.'
+      },
+      {
+        id: 12,
+        title: 'Набір пігментів «Перлинний мікс», 6 баночок',
+        brand: 'Cernit',
+        sku: 'CN-7740',
+        category: 'pigments',
+        categoryName: 'Поталь та пігменти',
+        tab: ['new'],
+        price: 340,
+        oldPrice: null,
+        badge: { text: 'Новинка', style: 'bg-brand text-white' },
+        inStock: true,
+        visual: 'pigments',
+        description: 'Дрібнодисперсні сухі пігменти для тонування полімерної глини, створення ефекту металік та підфарбовування смоли.'
+      }
+    ];
+
+    const CATEGORY_LABELS = {
+      all: 'Усі категорії',
+      clay: 'Полімерна глина',
+      stencils: 'Трафарети Rosa Talent',
+      molds: 'Силіконові молди',
+      cutters: 'Каттери',
+      pigments: 'Поталь та пігменти',
+      varnish: 'Лаки та клей',
+      fittings: 'Фурнітура',
+      tools: 'Інструменти',
+      resin: 'Епоксидна смола'
+    };
+
+    // Стан застосунку
+    let state = {
+      activeTab: 'hits',
+      activeCategory: 'all',
+      showFavoritesOnly: false,
+      cart: [
+        { id: 1, qty: 1 } // 1 товар у кошику для демонстрації живого лічильника та суми
+      ],
+      favorites: [1, 4],
+      searchQuery: ''
+    };
+
+    // Генерація естетичних SVG-прев'ю для товарів
+    function getProductVisualSVG(visual) {
+      switch (visual) {
+        case 'butterfly':
+          return `
+            <svg viewBox="0 0 160 120" class="w-36 h-28" fill="none">
+              <rect x="20" y="10" width="120" height="100" rx="10" fill="#FFFFFF" stroke="#00A88F" stroke-width="1.5" stroke-dasharray="4 3"/>
+              <path d="M80 48C66 24 40 24 44 46C47 60 66 64 76 58C62 66 54 84 68 90C76 93 80 78 80 65" fill="#E6F7F4" stroke="#00A88F" stroke-width="2"/>
+              <path d="M80 48C94 24 120 24 116 46C113 60 94 64 84 58C98 66 106 84 92 90C84 93 80 78 80 65" fill="#E6F7F4" stroke="#00A88F" stroke-width="2"/>
+              <path d="M80 42V72" stroke="#1E293B" stroke-width="2.2" stroke-linecap="round"/>
+            </svg>`;
+        case 'botanical':
+        case 'lace':
+          return `
+            <svg viewBox="0 0 160 120" class="w-36 h-28" fill="none">
+              <rect x="20" y="10" width="120" height="100" rx="10" fill="#FFFFFF" stroke="#00A88F" stroke-width="1.5" stroke-dasharray="4 3"/>
+              <path d="M48 92C58 64 78 44 112 28" stroke="#00A88F" stroke-width="2.2" stroke-linecap="round"/>
+              <ellipse cx="64" cy="60" rx="12" ry="6" transform="rotate(-35 64 60)" fill="#E6F7F4" stroke="#00A88F" stroke-width="1.8"/>
+              <ellipse cx="88" cy="48" rx="12" ry="6" transform="rotate(20 88 48)" fill="#E6F7F4" stroke="#00A88F" stroke-width="1.8"/>
+              <ellipse cx="98" cy="70" rx="11" ry="5.5" transform="rotate(-15 98 70)" fill="#E6F7F4" stroke="#00A88F" stroke-width="1.8"/>
+            </svg>`;
+        case 'clay-white':
+          return `
+            <svg viewBox="0 0 160 120" class="w-36 h-28" fill="none">
+              <rect x="26" y="28" width="108" height="64" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+              <path d="M52 28V92M80 28V92M108 28V92" stroke="#E2E8F0" stroke-width="1.5"/>
+              <rect x="34" y="42" width="38" height="16" rx="4" fill="#00A88F"/>
+              <text x="53" y="53" text-anchor="middle" fill="#FFFFFF" font-size="9" font-weight="bold" font-family="Inter">FIMO</text>
+            </svg>`;
+        case 'clay-teal':
+          return `
+            <svg viewBox="0 0 160 120" class="w-36 h-28" fill="none">
+              <rect x="26" y="28" width="108" height="64" rx="10" fill="#00A88F" stroke="#008F7A" stroke-width="2"/>
+              <path d="M52 28V92M80 28V92M108 28V92" stroke="#FFFFFF" stroke-opacity="0.25" stroke-width="1.5"/>
+              <rect x="34" y="42" width="44" height="16" rx="4" fill="#FFFFFF"/>
+              <text x="56" y="53" text-anchor="middle" fill="#008F7A" font-size="8.5" font-weight="bold" font-family="Inter">CERNIT</text>
+            </svg>`;
+        case 'clay-mint':
+          return `
+            <svg viewBox="0 0 160 120" class="w-36 h-28" fill="none">
+              <rect x="26" y="28" width="108" height="64" rx="10" fill="#A7F3D0" stroke="#10B981" stroke-width="2"/>
+              <path d="M52 28V92M80 28V92M108 28V92" stroke="#FFFFFF" stroke-opacity="0.45" stroke-width="1.5"/>
+              <circle cx="114" cy="44" r="5" fill="#FFFFFF" fill-opacity="0.7"/>
+              <circle cx="122" cy="54" r="3" fill="#FFFFFF" fill-opacity="0.7"/>
+            </svg>`;
+        case 'mold':
+          return `
+            <svg viewBox="0 0 160 120" class="w-36 h-28" fill="none">
+              <rect x="34" y="20" width="92" height="80" rx="18" fill="#E6F7F4" stroke="#00A88F" stroke-width="2"/>
+              <circle cx="80" cy="60" r="24" fill="#FFFFFF" stroke="#00A88F" stroke-width="1.8"/>
+              <path d="M80 44C86 44 92 50 92 58C92 66 86 74 80 74C74 74 68 66 68 58C68 50 74 44 80 44Z" fill="#00A88F" fill-opacity="0.25" stroke="#00A88F" stroke-width="1.5"/>
+            </svg>`;
+        case 'cutters':
+          return `
+            <svg viewBox="0 0 160 120" class="w-36 h-28" fill="none">
+              <path d="M40 84V54C40 41 50 32 62 32C74 32 84 41 84 54V84H40Z" fill="#FFFFFF" stroke="#475569" stroke-width="2.5"/>
+              <circle cx="106" cy="54" r="22" fill="#E6F7F4" stroke="#00A88F" stroke-width="2.5"/>
+              <polygon points="106,72 126,96 86,96" fill="#FFFFFF" stroke="#475569" stroke-width="2.2"/>
+            </svg>`;
+        case 'gold':
+          return `
+            <svg viewBox="0 0 160 120" class="w-36 h-28" fill="none">
+              <rect x="34" y="24" width="76" height="64" rx="6" fill="#FDE68A" stroke="#D97706" stroke-width="1.8"/>
+              <rect x="48" y="34" width="76" height="64" rx="6" fill="#FCD34D" stroke="#D97706" stroke-width="1.8"/>
+              <path d="M68 52L74 60L84 54L78 66L86 74L74 70L66 78L68 66L58 60L68 58Z" fill="#FFFFFF" fill-opacity="0.65"/>
+            </svg>`;
+        case 'varnish':
+        case 'glue':
+          return `
+            <svg viewBox="0 0 160 120" class="w-36 h-28" fill="none">
+              <rect x="64" y="18" width="32" height="18" rx="4" fill="#1E293B"/>
+              <rect x="52" y="36" width="56" height="66" rx="12" fill="#FFFFFF" stroke="#00A88F" stroke-width="2"/>
+              <rect x="58" y="54" width="44" height="32" rx="6" fill="#E6F7F4"/>
+              <circle cx="80" cy="70" r="7" fill="#00A88F"/>
+            </svg>`;
+        default:
+          return `
+            <svg viewBox="0 0 160 120" class="w-36 h-28" fill="none">
+              <circle cx="54" cy="60" r="18" fill="#E6F7F4" stroke="#00A88F" stroke-width="2"/>
+              <circle cx="80" cy="60" r="18" fill="#FDE68A" stroke="#D97706" stroke-width="2"/>
+              <circle cx="106" cy="60" r="18" fill="#FECDD3" stroke="#E11D48" stroke-width="2"/>
+            </svg>`;
+      }
+    }
+
+    // Рендер сітки товарів
+    function renderProducts() {
+      const grid = document.getElementById('productGrid');
+      const chipBar = document.getElementById('filterChipBar');
+      const chipText = document.getElementById('filterChipText');
+      const label = document.getElementById('activeFilterLabel');
+
+      let filtered = PRODUCTS.filter(p => {
+        if (state.showFavoritesOnly) {
+          return state.favorites.includes(p.id);
+        }
+        const matchTab = p.tab.includes(state.activeTab);
+        const matchCat = state.activeCategory === 'all' || p.category === state.activeCategory;
+        return state.activeCategory !== 'all' ? matchCat : matchTab;
+      });
+
+      if (state.showFavoritesOnly) {
+        chipBar.classList.remove('hidden');
+        chipText.textContent = 'Обрані товари';
+        label.textContent = `Обране (${filtered.length})`;
+      } else if (state.activeCategory !== 'all') {
+        chipBar.classList.remove('hidden');
+        chipText.textContent = CATEGORY_LABELS[state.activeCategory] || state.activeCategory;
+        label.textContent = `Категорія: ${CATEGORY_LABELS[state.activeCategory]}`;
+      } else {
+        chipBar.classList.add('hidden');
+        const tabNames = { hits: 'Найпопулярніші позиції тижня', new: 'Свіжі надходження на склад', sale: 'Вигідні пропозиції зі знижкою' };
+        label.textContent = tabNames[state.activeTab];
+      }
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full bg-white rounded-2xl border border-slate-200 p-10 text-center">
+            <div class="w-12 h-12 rounded-2xl bg-brand-light text-brand flex items-center justify-center mx-auto mb-3">
+              <i data-lucide="search-x" class="w-6 h-6"></i>
+            </div>
+            <div class="font-display font-bold text-lg text-ink">У цьому розділі поки порожньо</div>
+            <p class="text-sm text-muted mt-1">Спробуйте обрати іншу категорію або скинути фільтри.</p>
+            <button type="button" onclick="resetAllFilters()" class="mt-4 bg-brand text-white text-sm font-semibold px-5 py-2.5 rounded-xl hover:bg-brand-dark transition-colors">
+              Показати всі товари
+            </button>
+          </div>`;
+        lucide.createIcons();
+        return;
+      }
+
+      grid.innerHTML = filtered.slice(0, 8).map(p => {
+        const isFav = state.favorites.includes(p.id);
+        return `
+          <article class="group bg-white rounded-2xl border border-slate-200/80 hover:border-brand/50 shadow-card hover:shadow-card-hover transition-all duration-200 flex flex-col overflow-hidden">
+            <!-- Верхня зона з фото/SVG та бейджами -->
+            <div class="relative bg-surface p-5 flex items-center justify-center h-48 overflow-hidden">
+              <span class="absolute top-3 left-3 text-[11px] font-bold px-2.5 py-1 rounded-full ${p.badge.style}">
+                ${p.badge.text}
+              </span>
+
+              <div class="absolute top-3 right-3 flex flex-col gap-1.5">
+                <button
+                  type="button"
+                  onclick="toggleFavorite(${p.id})"
+                  class="w-8 h-8 rounded-full bg-white/90 hover:bg-white border border-slate-200/80 flex items-center justify-center transition-colors ${isFav ? 'text-rose-500' : 'text-slate-400 hover:text-rose-500'}"
+                  title="Додати в обране"
+                >
+                  <i data-lucide="heart" class="w-4 h-4 ${isFav ? 'fill-current' : ''}"></i>
+                </button>
+                <button
+                  type="button"
+                  onclick="openQuickView(${p.id})"
+                  class="w-8 h-8 rounded-full bg-white/90 hover:bg-white border border-slate-200/80 flex items-center justify-center text-slate-500 hover:text-brand transition-colors"
+                  title="Швидкий перегляд"
+                >
+                  <i data-lucide="eye" class="w-4 h-4"></i>
+                </button>
+              </div>
+
+              <div onclick="openQuickView(${p.id})" class="cursor-pointer group-hover:scale-105 transition-transform duration-300">
+                ${getProductVisualSVG(p.visual)}
+              </div>
+            </div>
+
+            <!-- Контент картки -->
+            <div class="p-4 sm:p-5 flex-1 flex flex-col">
+              <div class="flex items-center justify-between text-[11px] text-muted font-medium mb-1.5">
+                <span class="text-brand-dark font-semibold">${p.brand}</span>
+                <span>Арт. ${p.sku}</span>
+              </div>
+
+              <h3
+                onclick="openQuickView(${p.id})"
+                class="font-semibold text-sm text-ink leading-snug line-clamp-2 min-h-[2.5rem] cursor-pointer hover:text-brand transition-colors"
+              >
+                ${p.title}
+              </h3>
+
+              <div class="mt-3 pt-3 border-t border-slate-100 flex items-baseline gap-2">
+                <span class="font-display font-extrabold text-xl text-ink">${p.price} ₴</span>
+                ${p.oldPrice ? `<span class="text-xs text-slate-400 line-through">${p.oldPrice} ₴</span>` : ''}
+                <span class="ml-auto text-[11px] font-medium text-emerald-600 inline-flex items-center gap-1">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                  В наявності
+                </span>
+              </div>
+
+              <div class="mt-3.5 grid grid-cols-1 gap-2">
+                <button
+                  type="button"
+                  onclick="addToCart(${p.id})"
+                  class="w-full inline-flex items-center justify-center gap-2 bg-brand hover:bg-brand-dark text-white font-semibold text-sm py-2.5 px-4 rounded-xl transition-all active:scale-[0.98]"
+                >
+                  <i data-lucide="shopping-cart" class="w-4 h-4"></i>
+                  <span>В кошик</span>
+                </button>
+                <button
+                  type="button"
+                  onclick="openOneClickModal(${p.id})"
+                  class="w-full text-xs font-semibold text-muted hover:text-brand py-1.5 rounded-lg hover:bg-brand-soft transition-colors"
+                >
+                  Купити в 1 клік
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      lucide.createIcons();
+    }
+
+    // Оновлення лічильників шапки та кошика
+    function updateHeaderCounters() {
+      const totalQty = state.cart.reduce((sum, item) => sum + item.qty, 0);
+      const totalPrice = state.cart.reduce((sum, item) => {
+        const prod = PRODUCTS.find(p => p.id === item.id);
+        return sum + (prod ? prod.price * item.qty : 0);
+      }, 0);
+
+      document.getElementById('cartCountBadge').textContent = totalQty;
+      document.getElementById('cartTotalHeader').textContent = `${totalPrice.toLocaleString('uk-UA')} ₴`;
+
+      const favBadge = document.getElementById('favCountBadge');
+      favBadge.textContent = state.favorites.length;
+      favBadge.classList.toggle('hidden', state.favorites.length === 0);
+
+      renderCartDrawer();
+    }
+
+    // Додавання в кошик
+    function addToCart(productId) {
+      const existing = state.cart.find(item => item.id === productId);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        state.cart.push({ id: productId, qty: 1 });
+      }
+      updateHeaderCounters();
+      const prod = PRODUCTS.find(p => p.id === productId);
+      showToast(`Додано в кошик: ${prod.title}`);
+    }
+
+    // Зміна кількості у кошику
+    function changeCartQty(productId, delta) {
+      const item = state.cart.find(i => i.id === productId);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) {
+        state.cart = state.cart.filter(i => i.id !== productId);
+      }
+      updateHeaderCounters();
+    }
+
+    // Рендер виїзного кошика
+    function renderCartDrawer() {
+      const list = document.getElementById('cartItemsList');
+      const totalEl = document.getElementById('cartDrawerTotal');
+      const freeText = document.getElementById('freeShippingText');
+      const freeBar = document.getElementById('freeShippingBar');
+
+      const totalPrice = state.cart.reduce((sum, item) => {
+        const prod = PRODUCTS.find(p => p.id === item.id);
+        return sum + (prod ? prod.price * item.qty : 0);
+      }, 0);
+
+      totalEl.textContent = `${totalPrice.toLocaleString('uk-UA')} ₴`;
+
+      const threshold = 1500;
+      const pct = Math.min(100, Math.round((totalPrice / threshold) * 100));
+      freeBar.style.width = `${pct}%`;
+
+      if (totalPrice >= threshold) {
+        freeText.innerHTML = `<span class="text-brand-dark font-semibold">Вітаємо! Для вас діє безкоштовна доставка</span>`;
+      } else {
+        freeText.textContent = `До безкоштовної доставки залишилось ${(threshold - totalPrice).toLocaleString('uk-UA')} ₴`;
+      }
+
+      if (state.cart.length === 0) {
+        list.innerHTML = `
+          <div class="text-center py-12">
+            <div class="w-12 h-12 rounded-2xl bg-surface text-slate-400 flex items-center justify-center mx-auto mb-3">
+              <i data-lucide="shopping-bag" class="w-6 h-6"></i>
+            </div>
+            <div class="font-semibold text-ink">Кошик поки порожній</div>
+            <p class="text-xs text-muted mt-1">Додайте матеріали для творчості з каталогу</p>
+          </div>`;
+        lucide.createIcons();
+        return;
+      }
+
+      list.innerHTML = state.cart.map(item => {
+        const p = PRODUCTS.find(prod => prod.id === item.id);
+        if (!p) return '';
+        return `
+          <div class="flex items-center gap-3.5 bg-surface rounded-2xl p-3 border border-slate-200/80">
+            <div class="w-16 h-16 rounded-xl bg-white border border-slate-200/60 flex items-center justify-center shrink-0 overflow-hidden p-1">
+              ${getProductVisualSVG(p.visual).replace('w-36 h-28', 'w-14 h-12')}
+            </div>
+            <div class="flex-1 min-w-0">
+              <div class="text-xs font-semibold text-ink line-clamp-2">${p.title}</div>
+              <div class="text-xs font-bold text-brand mt-1">${p.price} ₴</div>
+            </div>
+            <div class="flex items-center gap-1.5 bg-white border border-slate-200 rounded-lg px-1.5 py-1">
+              <button type="button" onclick="changeCartQty(${p.id}, -1)" class="w-5 h-5 flex items-center justify-center text-muted hover:text-ink font-bold">−</button>
+              <span class="text-xs font-bold w-4 text-center">${item.qty}</span>
+              <button type="button" onclick="changeCartQty(${p.id}, 1)" class="w-5 h-5 flex items-center justify-center text-muted hover:text-ink font-bold">+</button>
+            </div>
+          </div>`;
+      }).join('');
+
+      lucide.createIcons();
+    }
+
+    // Обране
+    function toggleFavorite(productId) {
+      if (state.favorites.includes(productId)) {
+        state.favorites = state.favorites.filter(id => id !== productId);
+        showToast('Видалено з обраного');
+      } else {
+        state.favorites.push(productId);
+        showToast('Додано в обране');
+      }
+      updateHeaderCounters();
+      renderProducts();
+    }
+
+    function toggleFavoritesFilter() {
+      state.showFavoritesOnly = !state.showFavoritesOnly;
+      renderProducts();
+      if (state.showFavoritesOnly) {
+        document.getElementById('showcase').scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+
+    // Таби та категорії
+    function switchTab(tabKey) {
+      state.activeTab = tabKey;
+      state.activeCategory = 'all';
+      state.showFavoritesOnly = false;
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        const isActive = btn.dataset.tabBtn === tabKey;
+        btn.className = isActive
+          ? 'tab-btn px-4 py-2 rounded-lg text-sm font-semibold transition-all bg-brand text-white shadow-sm'
+          : 'tab-btn px-4 py-2 rounded-lg text-sm font-semibold transition-all text-muted hover:text-ink';
+      });
+      renderProducts();
+    }
+
+    function selectCategory(catKey) {
+      state.activeCategory = catKey;
+      state.showFavoritesOnly = false;
+      renderProducts();
+      document.getElementById('showcase').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function resetAllFilters() {
+      state.activeCategory = 'all';
+      state.showFavoritesOnly = false;
+      switchTab('hits');
+    }
+
+    // Живий пошук
+    function handleSearch(query, dropdownEl) {
+      const q = query.trim().toLowerCase();
+      const clearBtn = document.getElementById('clearSearchBtn');
+      if (clearBtn) clearBtn.classList.toggle('hidden', q.length === 0);
+
+      if (q.length < 1) {
+        dropdownEl.classList.add('hidden');
+        return;
+      }
+
+      const matches = PRODUCTS.filter(p =>
+        p.title.toLowerCase().includes(q) ||
+        p.brand.toLowerCase().includes(q) ||
+        p.sku.toLowerCase().includes(q) ||
+        p.categoryName.toLowerCase().includes(q)
+      );
+
+      dropdownEl.classList.remove('hidden');
+
+      if (matches.length === 0) {
+        dropdownEl.innerHTML = `
+          <div class="p-4 text-center text-sm text-muted">
+            За запитом «<span class="font-semibold text-ink">${query}</span>» нічого не знайдено. Спробуйте: <em>метелики</em>, <em>Fimo</em>, <em>лак</em>.
+          </div>`;
+        return;
+      }
+
+      dropdownEl.innerHTML = `
+        <div class="px-4 py-2 bg-surface border-b border-slate-100 text-[11px] font-semibold uppercase tracking-wider text-muted">
+          Знайдено товарів: ${matches.length}
+        </div>
+        <div class="divide-y divide-slate-100 max-h-80 overflow-y-auto">
+          ${matches.map(p => `
+            <div class="flex items-center gap-3 p-3 hover:bg-brand-soft/60 transition-colors cursor-pointer" onclick="openQuickView(${p.id}); hideSearchDropdowns();">
+              <div class="w-12 h-12 rounded-xl bg-surface border border-slate-200/70 flex items-center justify-center shrink-0 p-1">
+                ${getProductVisualSVG(p.visual).replace('w-36 h-28', 'w-10 h-8')}
+              </div>
+              <div class="flex-1 min-w-0">
+                <div class="text-sm font-semibold text-ink truncate">${p.title}</div>
+                <div class="text-xs text-muted">${p.brand} · Арт. ${p.sku}</div>
+              </div>
+              <div class="text-right shrink-0">
+                <div class="font-bold text-sm text-brand">${p.price} ₴</div>
+              </div>
+            </div>
+          `).join('')}
+        </div>`;
+    }
+
+    function clearSearch() {
+      document.getElementById('searchInput').value = '';
+      document.getElementById('mobileSearchInput').value = '';
+      hideSearchDropdowns();
+      document.getElementById('clearSearchBtn').classList.add('hidden');
+    }
+
+    function hideSearchDropdowns() {
+      document.getElementById('searchDropdown').classList.add('hidden');
+      document.getElementById('mobileSearchDropdown').classList.add('hidden');
+    }
+
+    // Мега-меню
+    function toggleMegaMenu(forceState) {
+      const menu = document.getElementById('megaMenu');
+      const chevron = document.getElementById('catalogChevron');
+      const shouldOpen = typeof forceState === 'boolean' ? forceState : menu.classList.contains('hidden');
+      menu.classList.toggle('hidden', !shouldOpen);
+      chevron.classList.toggle('rotate-180', shouldOpen);
+    }
+
+    // Швидкий перегляд
+    function openQuickView(productId) {
+      const p = PRODUCTS.find(prod => prod.id === productId);
+      if (!p) return;
+      const body = document.getElementById('quickViewBody');
+      body.innerHTML = `
+        <div class="bg-surface p-8 flex items-center justify-center border-b md:border-b-0 md:border-r border-slate-100">
+          ${getProductVisualSVG(p.visual).replace('w-36 h-28', 'w-52 h-40')}
+        </div>
+        <div class="p-6 sm:p-7 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center gap-2 text-xs font-semibold text-brand mb-2">
+              <span>${p.brand}</span>
+              <span class="text-slate-300">•</span>
+              <span class="text-muted">Арт. ${p.sku}</span>
+            </div>
+            <h3 class="font-display font-bold text-xl text-ink leading-snug">${p.title}</h3>
+            <p class="text-sm text-muted mt-3 leading-relaxed">${p.description}</p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-slate-100">
+            <div class="flex items-baseline gap-2.5 mb-4">
+              <span class="font-display font-extrabold text-2xl text-ink">${p.price} ₴</span>
+              ${p.oldPrice ? `<span class="text-sm text-slate-400 line-through">${p.oldPrice} ₴</span>` : ''}
+              <span class="ml-auto text-xs font-semibold text-emerald-600">В наявності</span>
+            </div>
+            <div class="flex gap-2.5">
+              <button type="button" onclick="addToCart(${p.id}); closeQuickView();" class="flex-1 bg-brand hover:bg-brand-dark text-white font-semibold py-3 rounded-xl transition-colors">
+                Додати в кошик
+              </button>
+              <button type="button" onclick="closeQuickView(); openOneClickModal(${p.id});" class="px-4 py-3 rounded-xl border border-slate-200 hover:border-brand text-sm font-semibold text-ink transition-colors">
+                В 1 клік
+              </button>
+            </div>
+          </div>
+        </div>`;
+      document.getElementById('quickViewModal').classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function closeQuickView() {
+      document.getElementById('quickViewModal').classList.add('hidden');
+    }
+
+    // Модалка 1 клік
+    function openOneClickModal(productId) {
+      const p = PRODUCTS.find(prod => prod.id === productId);
+      document.getElementById('oneClickProductTitle').textContent = `${p.title} — ${p.price} ₴`;
+      document.getElementById('oneClickModal').classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function closeOneClickModal() {
+      document.getElementById('oneClickModal').classList.add('hidden');
+    }
+
+    function submitOneClick(e) {
+      e.preventDefault();
+      closeOneClickModal();
+      showToast('Дякуємо! Менеджер зателефонує вам протягом 10 хвилин.');
+    }
+
+    // Профіль та Кошик
+    function openProfileModal() {
+      document.getElementById('profileModal').classList.remove('hidden');
+      lucide.createIcons();
+    }
+    function closeProfileModal() {
+      document.getElementById('profileModal').classList.add('hidden');
+    }
+    function openCartDrawer() {
+      document.getElementById('cartDrawerOverlay').classList.remove('hidden');
+      lucide.createIcons();
+    }
+    function closeCartDrawer() {
+      document.getElementById('cartDrawerOverlay').classList.add('hidden');
+    }
+    function checkoutDemo() {
+      if (state.cart.length === 0) {
+        showToast('Спочатку додайте товари до кошика');
+        return;
+      }
+      state.cart = [];
+      updateHeaderCounters();
+      closeCartDrawer();
+      showToast('Замовлення успішно оформлено! (демо-режим)');
+    }
+
+    // Toast-сповіщення
+    function showToast(message) {
+      const container = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+      toast.className = 'animate-toast bg-slate-900 text-white text-xs sm:text-sm font-medium px-4 py-3 rounded-xl shadow-lg flex items-center gap-2.5 border border-slate-700';
+      toast.innerHTML = `<span class="w-2 h-2 rounded-full bg-brand shrink-0"></span><span>${message}</span>`;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.remove();
+      }, 2800);
+    }
+
+    // Ініціалізація подій
+    document.addEventListener('DOMContentLoaded', () => {
+      renderProducts();
+      updateHeaderCounters();
+      lucide.createIcons();
+
+      const desktopInput = document.getElementById('searchInput');
+      const desktopDropdown = document.getElementById('searchDropdown');
+      desktopInput.addEventListener('input', e => handleSearch(e.target.value, desktopDropdown));
+
+      const mobileInput = document.getElementById('mobileSearchInput');
+      const mobileDropdown = document.getElementById('mobileSearchDropdown');
+      mobileInput.addEventListener('input', e => handleSearch(e.target.value, mobileDropdown));
+
+      // Закриття випадаючих меню при кліку зовні
+      document.addEventListener('click', e => {
+        if (!document.getElementById('catalogMenuWrapper').contains(e.target)) {
+          toggleMegaMenu(false);
+        }
+        if (!document.getElementById('searchWrapper').contains(e.target)) {
+          desktopDropdown.classList.add('hidden');
+        }
+      });
+
+      // Закриття drawer по кліку на затемнення
+      document.getElementById('cartDrawerOverlay').addEventListener('click', e => {
+        if (e.target.id === 'cartDrawerOverlay') closeCartDrawer();
+      });
+    });
+  </script>
+</body>
+</html>
