@@ -119,7 +119,7 @@
 
   <!-- А. ОСНОВНА ШАПКА (STICKY HEADER) -->
   <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-sm">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
       <div class="py-2.5 sm:py-3 flex items-center justify-between gap-1.5 sm:gap-3 lg:gap-6">
         <!-- Логотип -->
         <a href="#" onclick="resetAllFilters(); return false;" class="flex items-center gap-1.5 sm:gap-2.5 shrink-0 group min-w-0">
@@ -138,88 +138,18 @@
           </div>
         </a>
 
-        <!-- Кнопка Каталог товарів + Мега-меню -->
-        <div class="relative shrink-0" id="catalogMenuWrapper">
+        <!-- Кнопка Каталог товарів + Мега-меню (на мобільному < sm переноситься в рядок пошуку) -->
+        <div class="relative shrink-0 hidden sm:block" id="catalogMenuWrapper">
           <button
             id="catalogToggleBtn"
             type="button"
             onclick="toggleMegaMenu()"
-            class="inline-flex items-center gap-1.5 sm:gap-2 bg-brand hover:bg-brand-dark text-white font-semibold text-xs sm:text-sm px-2.5 py-2 sm:px-4 sm:py-2.5 rounded-xl transition-all shadow-sm active:scale-[0.98]"
+            class="inline-flex items-center gap-2 bg-brand hover:bg-brand-dark text-white font-semibold text-sm px-4 py-2.5 rounded-xl transition-all shadow-sm active:scale-[0.98]"
           >
             <i data-lucide="layout-grid" class="w-4 h-4"></i>
-            <span class="hidden sm:inline">Каталог товарів</span>
-            <span class="sm:hidden">Каталог</span>
-            <i data-lucide="chevron-down" id="catalogChevron" class="hidden sm:inline w-4 h-4 transition-transform duration-200"></i>
+            <span>Каталог товарів</span>
+            <i data-lucide="chevron-down" id="catalogChevron" class="w-4 h-4 transition-transform duration-200"></i>
           </button>
-
-          <!-- Випадаюче мега-меню -->
-          <div
-            id="megaMenu"
-            class="hidden fixed inset-x-3 top-24 sm:absolute sm:inset-x-auto sm:left-0 sm:top-full sm:mt-3 sm:w-[640px] lg:w-[760px] bg-white rounded-2xl border border-slate-200 shadow-dropdown p-4 sm:p-5 z-50 max-h-[75vh] overflow-y-auto"
-          >
-            <div class="flex items-center justify-between pb-3 mb-4 border-b border-slate-100">
-              <span class="text-xs font-semibold uppercase tracking-wider text-muted">Розділи магазину (2 700+ позицій)</span>
-              <button type="button" onclick="selectCategory('all'); toggleMegaMenu(false);" class="text-xs font-semibold text-brand hover:underline">
-                Показати всі товари →
-              </button>
-            </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-              <button type="button" onclick="selectCategory('clay'); toggleMegaMenu(false);" class="flex items-start gap-3 p-3 rounded-xl hover:bg-brand-soft text-left transition-colors group">
-                <div class="w-9 h-9 rounded-lg bg-brand-light text-brand flex items-center justify-center shrink-0 group-hover:bg-brand group-hover:text-white transition-colors">
-                  <i data-lucide="layers" class="w-4 h-4"></i>
-                </div>
-                <div>
-                  <div class="font-semibold text-sm text-ink">Полімерна глина</div>
-                  <div class="text-xs text-muted mt-0.5">Fimo Soft, Effect, Cernit, Sculpey</div>
-                </div>
-              </button>
-              <button type="button" onclick="selectCategory('stencils'); toggleMegaMenu(false);" class="flex items-start gap-3 p-3 rounded-xl hover:bg-brand-soft text-left transition-colors group">
-                <div class="w-9 h-9 rounded-lg bg-brand-light text-brand flex items-center justify-center shrink-0 group-hover:bg-brand group-hover:text-white transition-colors">
-                  <i data-lucide="sparkles" class="w-4 h-4"></i>
-                </div>
-                <div>
-                  <div class="font-semibold text-sm text-ink">Трафарети та текстури</div>
-                  <div class="text-xs text-muted mt-0.5">Rosa Talent, килимки, штампи</div>
-                </div>
-              </button>
-              <button type="button" onclick="selectCategory('molds'); toggleMegaMenu(false);" class="flex items-start gap-3 p-3 rounded-xl hover:bg-brand-soft text-left transition-colors group">
-                <div class="w-9 h-9 rounded-lg bg-brand-light text-brand flex items-center justify-center shrink-0 group-hover:bg-brand group-hover:text-white transition-colors">
-                  <i data-lucide="shapes" class="w-4 h-4"></i>
-                </div>
-                <div>
-                  <div class="font-semibold text-sm text-ink">Молди та каттери</div>
-                  <div class="text-xs text-muted mt-0.5">Силіконові форми, різаки</div>
-                </div>
-              </button>
-              <button type="button" onclick="selectCategory('fittings'); toggleMegaMenu(false);" class="flex items-start gap-3 p-3 rounded-xl hover:bg-brand-soft text-left transition-colors group">
-                <div class="w-9 h-9 rounded-lg bg-brand-light text-brand flex items-center justify-center shrink-0 group-hover:bg-brand group-hover:text-white transition-colors">
-                  <i data-lucide="gem" class="w-4 h-4"></i>
-                </div>
-                <div>
-                  <div class="font-semibold text-sm text-ink">Фурнітура</div>
-                  <div class="text-xs text-muted mt-0.5">Швензи, піни, кільця, основи</div>
-                </div>
-              </button>
-              <button type="button" onclick="selectCategory('tools'); toggleMegaMenu(false);" class="flex items-start gap-3 p-3 rounded-xl hover:bg-brand-soft text-left transition-colors group">
-                <div class="w-9 h-9 rounded-lg bg-brand-light text-brand flex items-center justify-center shrink-0 group-hover:bg-brand group-hover:text-white transition-colors">
-                  <i data-lucide="wrench" class="w-4 h-4"></i>
-                </div>
-                <div>
-                  <div class="font-semibold text-sm text-ink">Інструменти</div>
-                  <div class="text-xs text-muted mt-0.5">Стеки, леза, ролики, паста-машини</div>
-                </div>
-              </button>
-              <button type="button" onclick="selectCategory('resin'); toggleMegaMenu(false);" class="flex items-start gap-3 p-3 rounded-xl hover:bg-brand-soft text-left transition-colors group">
-                <div class="w-9 h-9 rounded-lg bg-brand-light text-brand flex items-center justify-center shrink-0 group-hover:bg-brand group-hover:text-white transition-colors">
-                  <i data-lucide="droplets" class="w-4 h-4"></i>
-                </div>
-                <div>
-                  <div class="font-semibold text-sm text-ink">Епоксидна смола</div>
-                  <div class="text-xs text-muted mt-0.5">Смола, поталь, пігменти, лаки</div>
-                </div>
-              </button>
-            </div>
-          </div>
         </div>
 
         <!-- Великий рядок «живого» пошуку по центру -->
@@ -296,22 +226,100 @@
         </div>
       </div>
 
-      <!-- Мобільний рядок пошуку -->
-      <div class="md:hidden pb-3 relative">
-        <div class="relative">
-          <i data-lucide="search" class="w-4 h-4 text-muted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+      <!-- Мобільний рядок: Каталог (< sm) + Пошук (< md) -->
+      <div class="md:hidden pb-3 relative flex items-center gap-2">
+        <button
+          id="mobileCatalogToggleBtn"
+          type="button"
+          onclick="toggleMegaMenu()"
+          class="sm:hidden inline-flex items-center gap-1.5 bg-brand hover:bg-brand-dark text-white font-semibold text-xs px-3 py-2 rounded-xl shrink-0 shadow-sm active:scale-[0.98]"
+        >
+          <i data-lucide="layout-grid" class="w-4 h-4"></i>
+          <span>Каталог</span>
+        </button>
+        <div class="relative flex-1 min-w-0">
+          <i data-lucide="search" class="w-4 h-4 text-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
           <input
             id="mobileSearchInput"
             type="text"
             autocomplete="off"
             placeholder="Пошук серед 2700+ товарів..."
-            class="w-full bg-surface border border-slate-200 focus:border-brand focus:bg-white rounded-xl pl-10 pr-4 py-2 text-sm text-ink placeholder:text-slate-400 outline-none"
+            class="w-full bg-surface border border-slate-200 focus:border-brand focus:bg-white rounded-xl pl-9 pr-3 py-2 text-sm text-ink placeholder:text-slate-400 outline-none"
           />
         </div>
         <div
           id="mobileSearchDropdown"
           class="hidden absolute left-0 right-0 top-full bg-white rounded-2xl border border-slate-200 shadow-dropdown overflow-hidden z-50"
         ></div>
+      </div>
+
+      <!-- Випадаюче мега-меню (спільне для десктопу та мобільного) -->
+      <div
+        id="megaMenu"
+        class="hidden fixed inset-x-3 top-28 sm:top-full sm:inset-x-auto sm:left-6 lg:left-8 sm:absolute sm:mt-2 sm:w-[640px] lg:w-[760px] bg-white rounded-2xl border border-slate-200 shadow-dropdown p-4 sm:p-5 z-50 max-h-[72vh] overflow-y-auto"
+      >
+        <div class="flex items-center justify-between pb-3 mb-4 border-b border-slate-100">
+          <span class="text-xs font-semibold uppercase tracking-wider text-muted">Розділи магазину (2 700+ позицій)</span>
+          <button type="button" onclick="selectCategory('all'); toggleMegaMenu(false);" class="text-xs font-semibold text-brand hover:underline">
+            Показати всі товари →
+          </button>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+          <button type="button" onclick="selectCategory('clay'); toggleMegaMenu(false);" class="flex items-start gap-3 p-3 rounded-xl hover:bg-brand-soft text-left transition-colors group">
+            <div class="w-9 h-9 rounded-lg bg-brand-light text-brand flex items-center justify-center shrink-0 group-hover:bg-brand group-hover:text-white transition-colors">
+              <i data-lucide="layers" class="w-4 h-4"></i>
+            </div>
+            <div>
+              <div class="font-semibold text-sm text-ink">Полімерна глина</div>
+              <div class="text-xs text-muted mt-0.5">Fimo Soft, Effect, Cernit, Sculpey</div>
+            </div>
+          </button>
+          <button type="button" onclick="selectCategory('stencils'); toggleMegaMenu(false);" class="flex items-start gap-3 p-3 rounded-xl hover:bg-brand-soft text-left transition-colors group">
+            <div class="w-9 h-9 rounded-lg bg-brand-light text-brand flex items-center justify-center shrink-0 group-hover:bg-brand group-hover:text-white transition-colors">
+              <i data-lucide="sparkles" class="w-4 h-4"></i>
+            </div>
+            <div>
+              <div class="font-semibold text-sm text-ink">Трафарети та текстури</div>
+              <div class="text-xs text-muted mt-0.5">Rosa Talent, килимки, штампи</div>
+            </div>
+          </button>
+          <button type="button" onclick="selectCategory('molds'); toggleMegaMenu(false);" class="flex items-start gap-3 p-3 rounded-xl hover:bg-brand-soft text-left transition-colors group">
+            <div class="w-9 h-9 rounded-lg bg-brand-light text-brand flex items-center justify-center shrink-0 group-hover:bg-brand group-hover:text-white transition-colors">
+              <i data-lucide="shapes" class="w-4 h-4"></i>
+            </div>
+            <div>
+              <div class="font-semibold text-sm text-ink">Молди та каттери</div>
+              <div class="text-xs text-muted mt-0.5">Силіконові форми, різаки</div>
+            </div>
+          </button>
+          <button type="button" onclick="selectCategory('fittings'); toggleMegaMenu(false);" class="flex items-start gap-3 p-3 rounded-xl hover:bg-brand-soft text-left transition-colors group">
+            <div class="w-9 h-9 rounded-lg bg-brand-light text-brand flex items-center justify-center shrink-0 group-hover:bg-brand group-hover:text-white transition-colors">
+              <i data-lucide="gem" class="w-4 h-4"></i>
+            </div>
+            <div>
+              <div class="font-semibold text-sm text-ink">Фурнітура</div>
+              <div class="text-xs text-muted mt-0.5">Швензи, піни, кільця, основи</div>
+            </div>
+          </button>
+          <button type="button" onclick="selectCategory('tools'); toggleMegaMenu(false);" class="flex items-start gap-3 p-3 rounded-xl hover:bg-brand-soft text-left transition-colors group">
+            <div class="w-9 h-9 rounded-lg bg-brand-light text-brand flex items-center justify-center shrink-0 group-hover:bg-brand group-hover:text-white transition-colors">
+              <i data-lucide="wrench" class="w-4 h-4"></i>
+            </div>
+            <div>
+              <div class="font-semibold text-sm text-ink">Інструменти</div>
+              <div class="text-xs text-muted mt-0.5">Стеки, леза, ролики, паста-машини</div>
+            </div>
+          </button>
+          <button type="button" onclick="selectCategory('resin'); toggleMegaMenu(false);" class="flex items-start gap-3 p-3 rounded-xl hover:bg-brand-soft text-left transition-colors group">
+            <div class="w-9 h-9 rounded-lg bg-brand-light text-brand flex items-center justify-center shrink-0 group-hover:bg-brand group-hover:text-white transition-colors">
+              <i data-lucide="droplets" class="w-4 h-4"></i>
+            </div>
+            <div>
+              <div class="font-semibold text-sm text-ink">Епоксидна смола</div>
+              <div class="text-xs text-muted mt-0.5">Смола, поталь, пігменти, лаки</div>
+            </div>
+          </button>
+        </div>
       </div>
     </div>
   </header>
@@ -451,7 +459,7 @@
 
     <!-- В. ПОПУЛЯРНІ КАТЕГОРІЇ (ШВИДКА НАВІГАЦІЯ) -->
     <section class="py-10 border-y border-slate-100 bg-white">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
         <div class="flex items-center justify-between mb-6">
           <h2 class="font-display font-bold text-xl sm:text-2xl text-ink">Популярні категорії</h2>
           <button type="button" onclick="selectCategory('all')" class="text-sm font-semibold text-brand hover:text-brand-dark transition-colors">
@@ -513,7 +521,7 @@
 
     <!-- Г. ВІТРИНА ТОВАРІВ -->
     <section id="showcase" class="py-12 lg:py-16 bg-surface/60">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
         <!-- Заголовок та таби -->
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
           <div>
@@ -570,7 +578,7 @@
 
     <!-- Д. БЛОК ПЕРЕВАГ (4 КАРТКИ ДОВІРИ) -->
     <section id="benefits" class="py-12 lg:py-16 bg-white border-t border-slate-100">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
         <div class="text-center max-w-2xl mx-auto mb-10">
           <h2 class="font-display font-bold text-2xl sm:text-3xl text-ink">Чому майстри обирають POLIMERGLINKA</h2>
           <p class="text-sm sm:text-base text-muted mt-2">Працюємо з 2014 року, щоб ви отримували якісні матеріали швидко та без зайвих турбот</p>
@@ -615,7 +623,7 @@
 
   <!-- Д. ПІДВАЛ (FOOTER) -->
   <footer class="bg-slate-900 text-slate-300 pt-12 pb-8 border-t border-slate-800">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 pb-10 border-b border-slate-800">
         <!-- Бренд -->
         <div class="space-y-4">
@@ -1544,7 +1552,10 @@
 
       // Закриття випадаючих меню при кліку зовні
       document.addEventListener('click', e => {
-        if (!document.getElementById('catalogMenuWrapper').contains(e.target)) {
+        const megaMenu = document.getElementById('megaMenu');
+        const desktopBtn = document.getElementById('catalogToggleBtn');
+        const mobileBtn = document.getElementById('mobileCatalogToggleBtn');
+        if (!megaMenu.contains(e.target) && !desktopBtn.contains(e.target) && !mobileBtn.contains(e.target)) {
           toggleMegaMenu(false);
         }
         if (!document.getElementById('searchWrapper').contains(e.target)) {
