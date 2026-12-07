@@ -45,6 +45,10 @@
       font-family: 'Inter', system-ui, sans-serif;
       color: #1E293B;
       background-color: #FFFFFF;
+      overflow-x: clip;
+    }
+    html {
+      overflow-x: clip;
     }
     h1, h2, h3, .font-display {
       font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
@@ -116,42 +120,42 @@
   <!-- А. ОСНОВНА ШАПКА (STICKY HEADER) -->
   <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-sm">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="h-18 py-3 flex items-center justify-between gap-3 lg:gap-6">
+      <div class="py-2.5 sm:py-3 flex items-center justify-between gap-1.5 sm:gap-3 lg:gap-6">
         <!-- Логотип -->
-        <a href="#" onclick="resetAllFilters(); return false;" class="flex items-center gap-2.5 shrink-0 group">
-          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-brand to-emerald-600 flex items-center justify-center text-white shadow-sm group-hover:scale-105 transition-transform">
-            <svg viewBox="0 0 32 32" class="w-6 h-6" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <a href="#" onclick="resetAllFilters(); return false;" class="flex items-center gap-1.5 sm:gap-2.5 shrink-0 group min-w-0">
+          <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-brand to-emerald-600 flex items-center justify-center text-white shadow-sm group-hover:scale-105 transition-transform shrink-0">
+            <svg viewBox="0 0 32 32" class="w-5 h-5 sm:w-6 sm:h-6" fill="none" xmlns="http://www.w3.org/2000/svg">
               <path d="M16 6C11.5 6 8 9.2 8 13.5C8 16.5 10.5 18.8 13.5 19.5C11.2 20.5 9.5 22.8 9.5 25.5C9.5 26.3 10.2 27 11 27H21C21.8 27 22.5 26.3 22.5 25.5C22.5 22.8 20.8 20.5 18.5 19.5C21.5 18.8 24 16.5 24 13.5C24 9.2 20.5 6 16 6Z" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
               <circle cx="13" cy="13" r="1.5" fill="white"/>
               <circle cx="19" cy="13" r="1.5" fill="white"/>
             </svg>
           </div>
           <div class="leading-tight">
-            <div class="font-display font-extrabold text-lg sm:text-xl tracking-tight text-ink">
+            <div class="font-display font-extrabold text-[15px] sm:text-xl tracking-tight text-ink">
               POLIMER<span class="text-brand">GLINKA</span>
             </div>
-            <div class="text-[11px] font-medium text-muted tracking-wide uppercase">товари для хобі</div>
+            <div class="text-[9px] sm:text-[11px] font-medium text-muted tracking-wide uppercase">товари для хобі</div>
           </div>
         </a>
 
         <!-- Кнопка Каталог товарів + Мега-меню -->
-        <div class="relative" id="catalogMenuWrapper">
+        <div class="relative shrink-0" id="catalogMenuWrapper">
           <button
             id="catalogToggleBtn"
             type="button"
             onclick="toggleMegaMenu()"
-            class="inline-flex items-center gap-2 bg-brand hover:bg-brand-dark text-white font-semibold text-sm px-4 py-2.5 rounded-xl transition-all shadow-sm active:scale-[0.98]"
+            class="inline-flex items-center gap-1.5 sm:gap-2 bg-brand hover:bg-brand-dark text-white font-semibold text-xs sm:text-sm px-2.5 py-2 sm:px-4 sm:py-2.5 rounded-xl transition-all shadow-sm active:scale-[0.98]"
           >
             <i data-lucide="layout-grid" class="w-4 h-4"></i>
             <span class="hidden sm:inline">Каталог товарів</span>
             <span class="sm:hidden">Каталог</span>
-            <i data-lucide="chevron-down" id="catalogChevron" class="w-4 h-4 transition-transform duration-200"></i>
+            <i data-lucide="chevron-down" id="catalogChevron" class="hidden sm:inline w-4 h-4 transition-transform duration-200"></i>
           </button>
 
           <!-- Випадаюче мега-меню -->
           <div
             id="megaMenu"
-            class="hidden absolute left-0 top-full mt-3 w-[320px] sm:w-[640px] lg:w-[760px] bg-white rounded-2xl border border-slate-200 shadow-dropdown p-5 z-50"
+            class="hidden fixed inset-x-3 top-24 sm:absolute sm:inset-x-auto sm:left-0 sm:top-full sm:mt-3 sm:w-[640px] lg:w-[760px] bg-white rounded-2xl border border-slate-200 shadow-dropdown p-4 sm:p-5 z-50 max-h-[75vh] overflow-y-auto"
           >
             <div class="flex items-center justify-between pb-3 mb-4 border-b border-slate-100">
               <span class="text-xs font-semibold uppercase tracking-wider text-muted">Розділи магазину (2 700+ позицій)</span>
@@ -247,12 +251,12 @@
         </div>
 
         <!-- Іконки дій: Обране, Профіль, Кошик -->
-        <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+        <div class="flex items-center gap-0.5 sm:gap-2.5 shrink-0">
           <button
             type="button"
             onclick="toggleFavoritesFilter()"
             id="favoritesHeaderBtn"
-            class="relative p-2.5 rounded-xl text-ink hover:bg-surface hover:text-brand transition-colors"
+            class="relative p-1.5 sm:p-2.5 rounded-xl text-ink hover:bg-surface hover:text-brand transition-colors"
             title="Обране"
           >
             <i data-lucide="heart" class="w-5 h-5"></i>
@@ -265,7 +269,7 @@
           <button
             type="button"
             onclick="openProfileModal()"
-            class="p-2.5 rounded-xl text-ink hover:bg-surface hover:text-brand transition-colors"
+            class="p-1.5 sm:p-2.5 rounded-xl text-ink hover:bg-surface hover:text-brand transition-colors"
             title="Профіль майстра"
           >
             <i data-lucide="user" class="w-5 h-5"></i>
@@ -274,7 +278,7 @@
           <button
             type="button"
             onclick="openCartDrawer()"
-            class="inline-flex items-center gap-2.5 bg-surface hover:bg-brand-soft border border-slate-200 hover:border-brand/40 rounded-xl px-3 py-2 transition-all group"
+            class="inline-flex items-center gap-2.5 bg-surface hover:bg-brand-soft border border-slate-200 hover:border-brand/40 rounded-xl px-2 py-1.5 sm:px-3 sm:py-2 transition-all group"
             title="Відкрити кошик"
           >
             <div class="relative">
